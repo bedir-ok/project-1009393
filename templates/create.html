@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="card-title mb-4">Generate New Maze</h3>
+                <form action="/create" method="post">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Maze Name</label>
+                        <input type="text" class="form-control" id="title" name="title" placeholder="e.g. Level 1 Maze" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="size" class="form-label">Grid Size (5 to 30)</label>
+                        <select class="form-select" id="size" name="size">
+                            <option value="10">10 x 10 (Easy)</option>
+                            <option value="15" selected>15 x 15 (Medium)</option>
+                            <option value="20">20 x 20 (Hard)</option>
+                            <option value="25">25 x 25 (Expert)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Generate Maze</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

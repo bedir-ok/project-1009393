@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Generator & Solver</title>
+    <link href="/static/styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">Maze Solver</a>
+            <div class="navbar-collapse">
+                {% if session.get("user_id") %}
+                    <ul class="navbar-nav">
+                        <li><a class="nav-link" href="/">My Mazes</a></li>
+                        <li><a class="nav-link" href="/create">Generate Maze</a></li>
+                        <li><a class="nav-link" href="/stats">Statistics</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li><span class="nav-link text-warning">{{ session.get("username") }}</span></li>
+                        <li><a class="nav-link" href="/logout">Logout</a></li>
+                    </ul>
+                {% else %}
+                    <ul class="navbar-nav">
+                        <li><a class="nav-link" href="/register">Register</a></li>
+                        <li><a class="nav-link" href="/login">Log In</a></li>
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block main %}{% endblock %}
+    </main>
+</body>
+</html>

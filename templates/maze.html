@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">{{ maze.title }}</h4>
+                <p class="text-muted">Grid Size: {{ maze.size }} x {{ maze.size }}</p>
+                <hr>
+                <div class="d-grid gap-2">
+                    <button id="solveBtn" class="btn btn-success btn-lg">Solve with BFS</button>
+                    <button id="resetBtn" class="btn btn-outline-secondary">Reset Canvas</button>
+                    <a href="/" class="btn btn-link">Back to My Mazes</a>
+                </div>
+                <hr>
+                <h5>BFS Metrics</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Shortest Path Steps:</span>
+                        <strong id="stepsDisplay">{{ solution.steps_count if solution else '-' }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Nodes Visited:</span>
+                        <strong id="visitedDisplay">{{ solution.visited_nodes if solution else '-' }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Execution Time:</span>
+                        <strong id="timeDisplay">{{ solution.solve_time_ms ~ ' ms' if solution else '-' }}</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 text-center">
+        <div class="card shadow-sm p-3 bg-white">
+            <canvas id="mazeCanvas" width="500" height="500" class="mx-auto border"
+                    data-maze-id="{{ maze.id }}"
+                    data-maze-grid='{{ maze.grid_data }}'></canvas>
+            <div class="mt-2 small text-muted">
+                <span class="badge bg-success">Green = Start</span>
+                <span class="badge bg-danger">Red = Goal</span>
+                <span class="badge bg-info text-dark">Light Blue = BFS Explored</span>
+                <span class="badge bg-warning text-dark">Yellow = Shortest Path</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/maze.js"></script>
+{% endblock %}

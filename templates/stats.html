@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h2 class="mb-4">Maze Solving Statistics</h2>
+
+{% if summary %}
+<div class="table-responsive">
+    <table class="table table-bordered bg-white shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Maze Size</th>
+                <th>Total Mazes Created</th>
+                <th>Total BFS Solves</th>
+                <th>Average Steps</th>
+                <th>Average Solve Time (ms)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in summary %}
+            <tr>
+                <td>{{ row.size }} x {{ row.size }}</td>
+                <td>{{ row.total_mazes }}</td>
+                <td>{{ row.total_solves }}</td>
+                <td>{{ row.avg_steps if row.avg_steps else '-' }}</td>
+                <td>{{ row.avg_time if row.avg_time else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No statistics available yet. Create and solve a maze first!
+</div>
+{% endif %}
+{% endblock %}
